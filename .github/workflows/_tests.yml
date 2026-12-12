@@ -57,7 +57,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Setup cache environment
         id: ext-cache
@@ -68,7 +68,7 @@ jobs:
           key: ${{ inputs.cache_key }}
 
       - name: Cache extensions
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ${{ steps.ext-cache.outputs.dir }}
           key: ${{ steps.ext-cache.outputs.key }}
@@ -97,7 +97,7 @@ jobs:
 
       - name: Composer Install
         id: composer-install
-        uses: ramsey/composer-install@v2
+        uses: ramsey/composer-install@v4
         with:
           dependency-versions: "locked"
           composer-options: "--prefer-dist"
